@@ -347,7 +347,7 @@ void ui_event_SliderMusic(lv_event_t * e)
 {
     lv_event_code_t event_code = lv_event_get_code(e);
     lv_obj_t * target = lv_event_get_target(e);
-    if(event_code == LV_EVENT_VALUE_CHANGED) {
+    if(event_code == LV_EVENT_RELEASED) {
         int volume = lv_slider_get_value(target);
         music_set_volume(volume);
     }
