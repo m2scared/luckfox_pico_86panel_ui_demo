@@ -65,17 +65,28 @@ void ui_ScreenMain_screen_init(void)
     lv_obj_set_style_text_opa(ui_LabelWIP, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_LabelWIP, &lv_font_montserrat_22, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    // Time Panel
-    ui_LabelTime = lv_label_create(ui_ScreenMain);
-    lv_obj_set_width(ui_LabelTime, LV_SIZE_CONTENT);
-    lv_obj_set_height(ui_LabelTime, LV_SIZE_CONTENT);
-    lv_obj_set_x(ui_LabelTime, -5);
-    lv_obj_set_y(ui_LabelTime, -150);
-    lv_obj_set_align(ui_LabelTime, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_LabelTime, "00:00");
-    lv_obj_set_style_text_color(ui_LabelTime, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_opa(ui_LabelTime, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui_LabelTime, &ui_font_HarmonyOS200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    // LLDP: Switch and Port labels (replaces old Time panel)
+    ui_LabelSwitchName = lv_label_create(ui_ScreenMain);
+    lv_obj_set_width(ui_LabelSwitchName, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_LabelSwitchName, LV_SIZE_CONTENT);
+    lv_obj_set_x(ui_LabelSwitchName, -5);
+    lv_obj_set_y(ui_LabelSwitchName, -150);
+    lv_obj_set_align(ui_LabelSwitchName, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_LabelSwitchName, "Switch: ---");
+    lv_obj_set_style_text_color(ui_LabelSwitchName, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_LabelSwitchName, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_LabelSwitchName, &lv_font_montserrat_48, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    ui_LabelPortName = lv_label_create(ui_ScreenMain);
+    lv_obj_set_width(ui_LabelPortName, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_LabelPortName, LV_SIZE_CONTENT);
+    lv_obj_set_x(ui_LabelPortName, -5);
+    lv_obj_set_y(ui_LabelPortName, -80);
+    lv_obj_set_align(ui_LabelPortName, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_LabelPortName, "Port ---");
+    lv_obj_set_style_text_color(ui_LabelPortName, lv_color_hex(0xA9A8A8), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_LabelPortName, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_LabelPortName, &lv_font_montserrat_48, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_PanelEth = lv_obj_create(ui_ScreenMain);
     lv_obj_set_width(ui_PanelEth, 320);

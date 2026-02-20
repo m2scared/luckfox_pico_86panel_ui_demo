@@ -2,6 +2,7 @@
  *      INCLUDES
  *********************/
 #include "ui_custom.h"
+#include "lldp.h"
 
 /**********************
  *  GLOBAL VARIABLES
@@ -67,6 +68,14 @@ static void lvgl_taskmain_cb(lv_timer_t *timer)
     char current_time_str[30];
     strftime(current_time_str, sizeof(current_time_str), "%Y-%m-%d %b %H:%M:%S", tm_now);
     format_and_update_labels(current_time_str);
+
+    if (timer_count % 5 == 0) {
+        char s[64] = {0};
+        char p[64] = {0};
+        if (lldp_get_switch(s, sizeof(s)) == 0) lv_label_set_text(ui_LabelSwitchName, s);
+        if (lldp_get_port(p, sizeof(p)) == 0) lv_label_set_text(ui_LabelPortName, p);
+    }
+
     timer_count++;
 }
 
@@ -309,7 +318,6 @@ static void format_and_update_labels(const char *time_str)
         snprintf(time_part, sizeof(time_part), "%.*s", 5,space2 + 1);
         
         lv_label_set_text(ui_LabelDate, date_part);
-        lv_label_set_text(ui_LabelTime, time_part);
     } else {
         fprintf(stderr, "Invalid time string format.\n");
     }
@@ -880,6 +888,7 @@ void main_timer_init()
     
     ui_Timer = lv_timer_create(lvgl_taskmain_cb, 1000, 0);
     lv_timer_set_repeat_count(ui_Timer, -1); 
+    lldp_start();
 }
 
 void main_timer_release()
